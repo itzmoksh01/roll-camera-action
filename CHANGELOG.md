@@ -2,6 +2,13 @@
 
 All notable changes to the project are documented here.
 
+## [Unreleased]
+
+### Changed
+- Redesigned the README opening around a cinematic production-themed hero banner and a clearer three-stage director workflow.
+- Refined top-level navigation, calls to action, and the project structure reference.
+
+
 ## [3.0.0] - 2026-11-26
 
 ### Added

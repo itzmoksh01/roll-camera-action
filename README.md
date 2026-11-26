@@ -1,32 +1,42 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Roll Camera Action — open-source visual production skill" width="100%">
+<img src="assets/hero-banner.jpg" alt="Roll Camera Action — cinematic AI visual production director, featuring a camera aperture, clapperboard, filmstrip and editing suite" width="100%">
 
 # Roll Camera Action
 
-### Your adaptive AI visual production director — from first idea to final frame.
+**An adaptive AI visual production director — from the first spark to the final frame.**
 
-Image creation · Editing & restoration · Cinematic video · Motion graphics · Hybrid campaigns
+Turn a creative brief into a clear production plan, model-aware prompts, continuity controls and quality-checked delivery.
 
 <p>
-  <a href="https://github.com/itzmoksh01/roll-camera-action/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-Source%20ZIP-0ea5e9?style=for-the-badge&logo=github&logoColor=white" alt="Download ZIP"></a>
-  <a href="https://github.com/itzmoksh01/roll-camera-action/releases/latest/download/roll-camera-action-skill-v3.0.0.zip"><img src="https://img.shields.io/badge/Download-Skill%20Bundle-7c3aed?style=for-the-badge&logo=github" alt="Download skill bundle"></a>
-  <a href="https://github.com/itzmoksh01/roll-camera-action"><img src="https://img.shields.io/badge/GitHub-Repository-111827?style=for-the-badge&logo=github" alt="GitHub repository"></a>
-  <a href="https://github.com/itzmoksh01/roll-camera-action/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://github.com/itzmoksh01/roll-camera-action/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/itzmoksh01/roll-camera-action/validate.yml?branch=main&style=for-the-badge&label=validation" alt="Validation workflow"></a>
+  <a href="https://github.com/itzmoksh01/roll-camera-action/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/GET%20THE%20PROJECT-Source%20ZIP-111827?style=for-the-badge&logo=github&logoColor=white" alt="Download source ZIP"></a>
+  <a href="https://github.com/itzmoksh01/roll-camera-action/releases/latest/download/roll-camera-action-skill-v3.0.0.zip"><img src="https://img.shields.io/badge/INSTALL-Skill%20Bundle-6d5dfc?style=for-the-badge&logo=github" alt="Download skill bundle"></a>
+  <a href="https://github.com/itzmoksh01/roll-camera-action"><img src="https://img.shields.io/badge/EXPLORE-GitHub-202a38?style=for-the-badge&logo=github" alt="GitHub repository"></a>
+  <a href="https://github.com/itzmoksh01/roll-camera-action/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-0f766e?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/itzmoksh01/roll-camera-action/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/itzmoksh01/roll-camera-action/validate.yml?branch=main&style=for-the-badge&label=checks" alt="Validation workflow"></a>
 </p>
 
 <p>
-  <strong>One command to install.</strong> No API key required by the skill itself. Bring your own image/video models and creative tools.
+  <strong>IMAGE</strong> &nbsp;·&nbsp; <strong>EDIT</strong> &nbsp;·&nbsp; <strong>FILM</strong> &nbsp;·&nbsp; <strong>MOTION</strong> &nbsp;·&nbsp; <strong>CONTINUITY</strong> &nbsp;·&nbsp; <strong>QA</strong>
 </p>
 
+<table>
+  <tr>
+    <td align="center" width="33%"><strong>01 · DIRECT</strong><br><sub>Understand the brief. Shape the vision.</sub></td>
+    <td align="center" width="33%"><strong>02 · PRODUCE</strong><br><sub>Plan only the assets and steps you need.</sub></td>
+    <td align="center" width="33%"><strong>03 · REFINE</strong><br><sub>Protect continuity. Inspect every result.</sub></td>
+  </tr>
+</table>
+
 <p>
-  <a href="#-quick-install">Quick install</a> ·
-  <a href="#-what-it-does">Capabilities</a> ·
-  <a href="#-the-directors-workflow">How it works</a> ·
-  <a href="#-documentation">Documentation</a> ·
+  <a href="#-quick-install">Quick install</a> &nbsp;·&nbsp;
+  <a href="#-what-it-does">Capabilities</a> &nbsp;·&nbsp;
+  <a href="#-the-directors-workflow">Workflow</a> &nbsp;·&nbsp;
+  <a href="#-documentation">Documentation</a> &nbsp;·&nbsp;
   <a href="#-contributing">Contribute</a>
 </p>
+
+<sub>Open-source Agent Skill · v3.0.0 · No API key required by the skill itself</sub>
 
 </div>
 
@@ -196,7 +206,7 @@ roll-camera-action/
 ├── tests/
 │   └── test_media_preflight.py
 ├── assets/
-│   └── banner.svg
+│   └── hero-banner.jpg      # Cinematic README hero artwork
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   └── workflows/
@@ -237,7 +247,7 @@ The limits in that example are illustrative; use the values documented by your s
 
 ## ✦ Publish this project to your GitHub account
 
-The public repository already exists: **[github.com/itzmoksh01/roll-camera-action](https://github.com/itzmoksh01/roll-camera-action)**. The included publisher pushes this project into that existing repository; it does not create a second repository.
+The public repository is **[github.com/itzmoksh01/roll-camera-action](https://github.com/itzmoksh01/roll-camera-action)**. The included publisher targets this existing repository; it does not create a second repository.
 
 1. Install [Git for Windows](https://git-scm.com/downloads) (GitHub CLI is not required for pushing).
 2. Extract the project ZIP and open PowerShell in the `roll-camera-action` folder—the folder containing `SKILL.md`, `README.md`, and `scripts/`.
