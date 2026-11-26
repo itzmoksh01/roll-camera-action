@@ -109,7 +109,7 @@ Load the relevant template and replace every placeholder before delivery:
 
 Use the closest worked example only as a pattern, not a fixed recipe:
 - [Photo restoration](examples/photo-restoration.md)
-- [EFY-style logo reveal](examples/brand-logo-reveal.md)
+- [Technology-brand logo reveal](examples/brand-logo-reveal.md)
 - [Product advertisement](examples/product-commercial.md)
 - [Real-location film](examples/real-location-film.md)
 - [Fantasy cinematic](examples/fantasy-cinematic.md)

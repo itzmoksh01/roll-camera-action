@@ -11,7 +11,7 @@ INCLUDE_DIRS = ["agents", "references", "templates", "examples", "evals"]
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="3.0.0", help="Skill bundle version.")
+    parser.add_argument("--version", default="3.0.2", help="Skill bundle version.")
     parser.add_argument("--out", type=Path, default=None, help="Output ZIP path.")
     args = parser.parse_args()
 

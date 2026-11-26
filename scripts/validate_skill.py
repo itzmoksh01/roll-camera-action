@@ -30,7 +30,7 @@ def main():
             keys = re.findall(r"^([A-Za-z0-9_-]+):", fm, re.M)
             if set(keys) != {"name", "description"} or len(keys) != 2:
                 ok = fail(f"Frontmatter must contain only name and description; found {keys}") and ok
-            name_match = re.search(r"^name:\s*([a-z0-9-]+)\s*$", fm, re.M)
+            name_match = re.search(r"^name:\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*$", fm, re.M)
             desc_match = re.search(r"^description:\s*(.+)$", fm, re.M)
             if not name_match:
                 ok = fail("Skill name missing or not kebab-case") and ok
@@ -46,16 +46,18 @@ def main():
     else:
         print(f"PASS: SKILL.md concise at {len(lines)} lines")
 
-    # All local Markdown links in every Markdown document must resolve.
+    # All local Markdown links and local HTML image/source paths must resolve.
     for md_file in skill_root.rglob("*.md"):
         md_text = md_file.read_text(encoding="utf-8")
-        for raw_link in re.findall(r"\]\(([^)]+)\)", md_text):
+        local_refs = re.findall(r"\]\(([^)]+)\)", md_text)
+        local_refs.extend(re.findall(r"<(?:img|source)\b[^>]*?\bsrc=[\"']([^\"']+)[\"']", md_text, re.I))
+        for raw_link in local_refs:
             rel = raw_link.split("#", 1)[0]
-            if not rel or rel.startswith(("http://", "https://", "mailto:", "#")):
+            if not rel or rel.startswith(("http://", "https://", "mailto:", "#", "data:")):
                 continue
             target = (md_file.parent / rel).resolve()
             if not target.exists():
-                ok = fail(f"Dangling link in {md_file.relative_to(skill_root)}: {raw_link}") and ok
+                ok = fail(f"Dangling local link/media in {md_file.relative_to(skill_root)}: {raw_link}") and ok
 
     expected_refs = [
         "01-intake-routing.md", "02-image-creation.md", "03-image-edit-restoration.md",

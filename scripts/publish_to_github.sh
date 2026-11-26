@@ -1,72 +1,73 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OWNER="${1:-itzmoksh01}"
-REPO="${2:-roll-camera-action}"
-FULL_NAME="${OWNER}/${REPO}"
-DESCRIPTION="Roll Camera Action: an adaptive, model-explicit AI visual production director skill for image, video, motion graphics, and hybrid workflows."
+OWNER="itzmoksh01"
+REPO="roll-camera-action"
+REMOTE="https://github.com/${OWNER}/${REPO}.git"
 
-if ! command -v gh >/dev/null 2>&1; then
-  echo "GitHub CLI (gh) is required. Install it from https://cli.github.com/ and run: gh auth login" >&2
-  exit 1
-fi
-if ! command -v git >/dev/null 2>&1; then
-  echo "Git is required. Install it from https://git-scm.com/downloads." >&2
-  exit 1
-fi
-if ! gh auth status >/dev/null 2>&1; then
-  echo "Authenticate GitHub CLI first: gh auth login" >&2
-  exit 1
-fi
+command -v git >/dev/null 2>&1 || { echo "Git is required: https://git-scm.com/downloads" >&2; exit 1; }
+[[ -f SKILL.md && -f README.md && -d references ]] || {
+  echo "Run from the Roll Camera Action project root (SKILL.md and README.md must be present)." >&2; exit 1;
+}
 
-# Do not publish from a parent folder accidentally.
-if [[ ! -f "SKILL.md" || ! -f "README.md" || ! -d "references" ]]; then
-  echo "Run this script from the repository root (the folder containing SKILL.md and README.md)." >&2
-  exit 1
-fi
-
-if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  echo "Using existing Git repository."
-else
-  git init
-fi
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init
 git branch -M main
 
 if git remote get-url origin >/dev/null 2>&1; then
-  echo "An 'origin' remote already exists:"
-  git remote get-url origin
-  echo "Refusing to replace it. Inspect the remote and push manually if appropriate." >&2
-  exit 1
+  CURRENT_ORIGIN="$(git remote get-url origin)"
+  if [[ "${CURRENT_ORIGIN%.git}" != "${REMOTE%.git}" ]]; then
+    echo "Unexpected origin '${CURRENT_ORIGIN}'. Refusing to replace it." >&2
+    exit 1
+  fi
+else
+  git remote add origin "$REMOTE"
+fi
+
+if command -v gh >/dev/null 2>&1; then
+  gh auth status --hostname github.com >/dev/null 2>&1 || {
+    echo "Authenticate first: gh auth login --hostname github.com --git-protocol https --web" >&2; exit 1;
+  }
+  GH_USER="$(gh api user --jq .login)"
+  [[ "$GH_USER" == "$OWNER" ]] || {
+    echo "GitHub CLI is authenticated as '${GH_USER}', not '${OWNER}'. Switch accounts before publishing." >&2; exit 1;
+  }
+  gh auth setup-git --hostname github.com
+else
+  echo "GitHub CLI not installed; Git Credential Manager must be signed in as ${OWNER}." >&2
 fi
 
 if ! git config user.name >/dev/null; then
-  GH_LOGIN="$(gh api user --jq .login)"
-  git config user.name "${GH_LOGIN}"
+  GH_USER="$(gh api user --jq .login 2>/dev/null || true)"
+  if [[ -n "$GH_USER" ]]; then
+    git config user.name "$GH_USER"
+  else
+    read -r -p "Git commit display name: " GIT_NAME
+    [[ -n "$GIT_NAME" ]] || { echo "A commit name is required." >&2; exit 1; }
+    git config user.name "$GIT_NAME"
+  fi
 fi
 if ! git config user.email >/dev/null; then
-  GH_LOGIN="$(gh api user --jq .login)"
-  git config user.email "${GH_LOGIN}@users.noreply.github.com"
+  GH_USER="$(gh api user --jq .login 2>/dev/null || true)"
+  if [[ -n "$GH_USER" ]]; then
+    git config user.email "${GH_USER}@users.noreply.github.com"
+  else
+    read -r -p "Verified GitHub email or noreply email for this commit: " GIT_EMAIL
+    [[ -n "$GIT_EMAIL" ]] || { echo "A commit email is required." >&2; exit 1; }
+    git config user.email "$GIT_EMAIL"
+  fi
 fi
 
-if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
-  git add -A
-  git commit -m "Initial public release: Roll Camera Action v3.0.0"
+git add -A
+if ! git diff --cached --quiet; then
+  git commit -m "chore: publish Roll Camera Action v3.0.2"
 fi
 
-echo "This will publish the current repository contents publicly as ${FULL_NAME}."
-echo "Review all files first. Do not continue if the folder contains private or unauthorized assets."
-read -r -p "Create the PUBLIC GitHub repository and push main? [y/N] " CONFIRM
-case "${CONFIRM}" in
-  y|Y|yes|YES) ;;
-  *) echo "Cancelled."; exit 0 ;;
-esac
+echo "Fetching ${OWNER}/${REPO} ..."
+git fetch origin
+if git ls-remote --exit-code --heads origin main >/dev/null 2>&1; then
+  git pull --no-rebase --no-edit --allow-unrelated-histories origin main
+fi
 
-gh repo create "${FULL_NAME}" \
-  --public \
-  --source=. \
-  --remote=origin \
-  --push \
-  --description="${DESCRIPTION}"
-
-echo
-echo "Published: https://github.com/${FULL_NAME}"
+echo "Pushing main to ${OWNER}/${REPO} ..."
+git push -u origin main
+echo "Published: https://github.com/${OWNER}/${REPO}"

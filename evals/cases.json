@@ -2,7 +2,7 @@
   {
     "id": "EVAL-01",
     "title": "Simple text-to-image request",
-    "user_input": "Create a cinematic image of a red vintage motorcycle parked outside a small cafe at sunrise. Image model: GPT Image 2.6. Video model: NOT NEEDED.",
+    "user_input": "Create a cinematic image of a red vintage motorcycle parked outside a small cafe at sunrise. Image model: gpt-image-2.6-sunburst. Video model: NOT NEEDED.",
     "provided_assets": "None.",
     "expected_routing": [
       "IMAGE CREATION",

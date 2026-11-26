@@ -1,10 +1,10 @@
-# Worked Example: EFY Group 5-Second Logo Reveal
+# Worked Example: Technology Brand 5-Second Logo Reveal
 
 ## User brief
-Create a premium 3D technology motion-graphics logo reveal, exactly five seconds, 16:9, inspired by the company's electronics/engineering identity and the supplied original logo.
+Create a premium 3D technology motion-graphics logo reveal, exactly five seconds, 16:9, inspired by the supplied technology brand identity and the supplied original logo.
 
 ## Models and platform
-Image model and video model are explicit user inputs. In the worked project, the user selected GPT Image 2.6, Seedance 2.5, and ImagineArt.
+The exact image-model ID, video-model ID, and platform are explicit project inputs. Confirm all three for this production before writing model-specific settings; do not inherit a selection from another project.
 
 ## Route
 Motion graphics + hybrid image/video production.

@@ -7,24 +7,35 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, e.g. 3.0.0"
+        description: "Release version, e.g. 3.0.2"
         required: true
-        default: "3.0.0"
+        default: "3.0.2"
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+
+      - name: Validate skill before release
+        run: |
+          python -m compileall -q scripts
+          python scripts/validate_skill.py .
+          python scripts/validate_evals.py
+          python -m unittest discover -s tests -v
 
       - name: Determine version
         id: version
@@ -35,7 +46,11 @@ jobs:
           else
             VERSION="${GITHUB_REF_NAME#v}"
           fi
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid semantic version: ${VERSION}" >&2
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
 
       - name: Build portable skill ZIP
         run: |
@@ -44,7 +59,7 @@ jobs:
             --out "dist/roll-camera-action-skill-v${{ steps.version.outputs.version }}.zip"
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: "Roll Camera Action v${{ steps.version.outputs.version }}"
           generate_release_notes: true

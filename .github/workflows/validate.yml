@@ -9,22 +9,26 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Compile helper scripts
         run: python -m compileall -q scripts
 
-      - name: Validate skill structure
+      - name: Validate skill structure and local links/assets
         run: python scripts/validate_skill.py .
 
       - name: Validate evaluation suite
@@ -34,4 +38,4 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Build portable skill bundle
-        run: python scripts/package_skill.py --version 3.0.0
+        run: python scripts/package_skill.py --version 3.0.2

@@ -1,18 +1,33 @@
 # Publish Roll Camera Action to GitHub
 
-The public repository already exists: **[`itzmoksh01/roll-camera-action`](https://github.com/itzmoksh01/roll-camera-action)**. These instructions publish the local project into that repository. They do **not** create a second repository.
+The public repository already exists: **[itzmoksh01/roll-camera-action](https://github.com/itzmoksh01/roll-camera-action)**. These steps update that repository; they do not create another one.
 
 ## 1. Prerequisites
 
-- Git for Windows: <https://git-scm.com/downloads>
-- A GitHub authentication method for Git pushes. The simplest is Git Credential Manager, included with current Git for Windows; the first HTTPS push can open a browser sign-in.
+- [Git for Windows](https://git-scm.com/downloads).
+- Recommended: [GitHub CLI](https://cli.github.com/) for deterministic account selection. Git Credential Manager also works, but it can retain credentials for a different GitHub account.
 
-GitHub CLI (`gh`) is optional for this workflow. It is not required to push with Git.
+Authenticate once as the repository owner:
 
-## 2. Recommended: one-command Windows publish
+```powershell
+gh auth login --hostname github.com --git-protocol https --web
+gh auth status --hostname github.com
+gh auth setup-git --hostname github.com
+```
 
-1. Download and extract `roll-camera-action-github-project.zip`.
-2. Open PowerShell in the extracted `roll-camera-action` folder—the folder containing `SKILL.md`, `README.md`, and `scripts/`.
+The account shown by `gh auth status` must be `itzmoksh01`. Git push authentication and commit authorship are separate: before making a new commit, inspect the local author identity and make sure its email belongs to `itzmoksh01` (GitHub Settings → Emails shows the verified and `noreply` addresses). For this repository only, set it with:
+
+```powershell
+git config user.name "Abhishek Goswami"
+git config user.email "YOUR_ITZMOKSH01_VERIFIED_OR_NOREPLY_EMAIL"
+```
+
+Replace the email placeholder with the exact address shown in that account's GitHub email settings. A commit email associated with another GitHub account can make the commit appear under that account even when the push itself is authenticated as `itzmoksh01`. GitHub documents that commit attribution is based on the email stored in the Git commit.
+
+## 2. Recommended: Windows publisher script
+
+1. Extract the project package into a folder named `roll-camera-action`.
+2. Open PowerShell in that folder—the one containing `SKILL.md`, `README.md`, and `scripts/`.
 3. Run:
 
 ```powershell
@@ -20,91 +35,116 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\publish_to_github.ps1
 ```
 
-The script initializes Git if needed, sets the branch to `main`, checks the configured remote names before reading `origin`, adds the exact existing repository as `origin` when missing, prompts for a Git commit name/email only when these are not already configured locally, commits the project files, safely merges the remote starter history, and pushes `main`. It does not create a repository, does not overwrite an unexpected remote, and never force-pushes.
+The script checks the project root, initializes Git only when needed, sets `main`, adds `origin` only when absent, refuses an unexpected remote, checks the GitHub CLI account when available, commits changes, fetches the remote, merges `main` without opening an editor, and pushes. It never creates another repository or force-pushes.
 
-**Fresh-clone / first-run note:** after `git init`, there is normally no `origin` remote yet. The script handles that state by checking `git remote` first; it does not call `git remote get-url origin` until the remote is confirmed to exist.
+## 3. Manual update method (existing local checkout)
 
-## 3. Manual Windows PowerShell method
+Run from your existing `roll-camera-action` folder:
 
-Use this only if you prefer not to run the script. The remote repository already exists and has a starter commit. Run from the project root:
+```powershell
+git status
+git add -A
+git commit -m "docs: update Roll Camera Action"
+git pull --no-rebase --no-edit origin main
+git push -u origin main
+```
+
+If `git commit` reports there is nothing to commit, continue with the pull and push commands. If `git pull` reports a conflict, stop and inspect `git status`; resolve the conflict before committing the merge. Do not force-push.
+
+## 4. Manual first-push method (new local checkout)
+
+Use only when the extracted folder has no `.git` directory yet:
 
 ```powershell
 git init
 git branch -M main
 git remote add origin https://github.com/itzmoksh01/roll-camera-action.git
 git add -A
-git commit -m "Initial release: Roll Camera Action v3.0.0"
+git commit -m "Initial release: Roll Camera Action v3.0.2"
 git fetch origin
-git pull --no-rebase --allow-unrelated-histories origin main
+git pull --no-rebase --no-edit --allow-unrelated-histories origin main
 git push -u origin main
 ```
 
-If `origin` already exists, inspect it first with `git remote -v`. Continue only if it points to `https://github.com/itzmoksh01/roll-camera-action.git`; do not add it a second time or overwrite an unexpected remote.
+If `origin` already exists, inspect it with `git remote -v`; do not add it twice or overwrite an unexpected URL. If Git asks for a username/password, do not enter your GitHub account password. Authenticate with Git Credential Manager or GitHub CLI and use a supported HTTPS token flow.
 
-When prompted, sign in through Git Credential Manager / your browser. If Git asks for a username and password, use a GitHub personal access token for HTTPS—not your GitHub account password. If Git asks you to configure your commit identity, set your own name and email:
+## 5. Troubleshooting
+
+### `fatal: not a git repository`
+
+Change into the project root first:
 
 ```powershell
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
+cd "$HOME\Downloads\roll-camera-action"
 ```
 
-## 4. Troubleshooting: `error: No such remote 'origin'`
+### `Permission denied` / HTTP 403
 
-This message can appear when a script runs `git remote get-url origin` immediately after `git init`. It simply means the local repository does not have a remote configured yet. It is not a reason to delete `.git` or start over.
+Check the account used for Git operations:
 
-Use the corrected `scripts/publish_to_github.ps1` from this release. It checks `git remote` first and adds `origin` when it is absent. If you already ran `git init`, leave the `.git` folder in place and rerun the corrected script.
+```powershell
+gh auth status --hostname github.com
+gh auth setup-git --hostname github.com
+git remote -v
+```
 
-## 5. If the history merge reports conflicts
+If GitHub CLI shows the wrong user, switch or re-authenticate as `itzmoksh01` before pushing. Do not paste a personal access token into chat or commit it to the repository.
 
-The publishing script fetches the existing `main` branch and merges it without force-pushing. If Git reports a merge conflict, inspect it with:
+### `No such remote 'origin'`
+
+The local repository has no remote yet. The publisher script detects that state and adds the correct `origin`. Do not delete `.git`.
+
+### Merge conflict
+
+Inspect first:
 
 ```powershell
 git status
 git log --oneline --graph --decorate --all
 ```
 
-Resolve the conflict markers in the listed files, then complete the merge:
+Resolve only the files Git lists, then:
 
 ```powershell
 git add -A
-git commit -m "Merge GitHub starter history with Roll Camera Action"
+git commit -m "Merge GitHub main with local project"
 git push -u origin main
 ```
 
-Do not use `git push --force`. If you cannot tell which side to keep, stop and share the output of `git status` before proceeding.
+If you are unsure which content to keep, stop and review the conflict before continuing.
 
 ## 6. Verify publication
 
-Open <https://github.com/itzmoksh01/roll-camera-action>. Confirm the README banner renders, `SKILL.md`, `references/`, `templates/`, `examples/`, `evals/`, `scripts/`, `LICENSE`, and `.github/workflows/` are present, and the default branch is `main`.
+Open <https://github.com/itzmoksh01/roll-camera-action>. Confirm the README hero and Director's Console render and that `SKILL.md`, `references/`, `templates/`, `examples/`, `evals/`, `scripts/`, `assets/`, `LICENSE`, and `.github/workflows/` are present. Check the **Actions** tab for the `Validate skill` workflow.
 
-The `Validate project` workflow should run on the first push. Check the **Actions** tab for its result. A successful local test is not a substitute for checking the hosted workflow.
+## 7. Create the v3.0.2 release
 
-## 7. Create the first versioned release
-
-After the initial push and after the GitHub Actions validation workflow passes:
+After the v3.0.2 commit is pushed and the validation workflow passes:
 
 ```powershell
-git tag v3.0.0
-git push origin v3.0.0
+git tag v3.0.2
+git push origin v3.0.2
 ```
 
-The `Publish skill bundle` workflow builds `dist/roll-camera-action-skill-v3.0.0.zip` and attaches it to the GitHub Release.
+The release workflow reruns validation, builds `dist/roll-camera-action-skill-v3.0.2.zip`, and attaches it to the GitHub Release.
 
 ## 8. Install the published skill
+
+The Skills CLI currently documents Node.js 22.20+:
 
 ```bash
 npx skills add itzmoksh01/roll-camera-action --all -g -y
 ```
 
-For an individual agent, use the canonical skill identifier `roll-camera-action`:
+For a specific agent:
 
 ```bash
 npx skills add itzmoksh01/roll-camera-action --skill roll-camera-action -g -a claude-code -y
 npx skills add itzmoksh01/roll-camera-action --skill roll-camera-action -g -a codex -y
 ```
 
-Check the Skills CLI documentation for current runtime requirements and supported agent targets: <https://github.com/vercel-labs/skills>.
+Check the [Skills CLI documentation](https://github.com/vercel-labs/skills) for current runtime requirements and agent identifiers.
 
 ## Public repository safety
 
-Review all files before publishing. Do not include private client media, credentials, API keys, personal data, or copyrighted content without permission. The provided publishing script does not force-push and stops when it detects an unexpected remote.
+Review files before every push. Do not include private client media, credentials, API keys, personal data, or copyrighted content without permission. The publishing helpers do not force-push.

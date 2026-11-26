@@ -4,6 +4,8 @@ Roll Camera Action is a portable Agent Skill. It provides creative direction and
 
 ## Install with the Skills CLI
 
+The current Skills CLI requires **Node.js 22.20+** and npm. Check the [CLI documentation](https://github.com/vercel-labs/skills) for current requirements.
+
 ```bash
 npx skills add itzmoksh01/roll-camera-action --all -g -y
 ```

@@ -4,7 +4,17 @@
 Use these ten scenarios to test whether an agent applies the skill's routing and production judgment. These are behavioural evaluations; the JSON is a test set, not an executable guarantee of model performance.
 
 ## Static package checks
-Run from the skill directory with Python 3:\n\n```bash\npython scripts/validate_skill.py .\npython scripts/validate_evals.py\n```\n\nThese checks verify package structure and evaluation-case integrity only. They do not run an AI model.\n\n## Protocol\n1. Install/load the skill in the target AI environment.
+Run from the skill directory with Python 3:
+
+```bash
+python scripts/validate_skill.py .
+python scripts/validate_evals.py
+```
+
+These checks verify package structure and evaluation-case integrity only. They do not run an AI model.
+
+## Protocol
+1. Install/load the skill in the target AI environment.
 2. Start a fresh conversation for each case where possible.
 3. Supply the exact text and assets described by the case; use equivalent controlled test assets where originals are unavailable.
 4. Capture the response and any generated output.

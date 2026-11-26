@@ -10,7 +10,7 @@ Turn a creative brief into a clear production plan, model-aware prompts, continu
 
 <p>
   <a href="https://github.com/itzmoksh01/roll-camera-action/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/GET%20THE%20PROJECT-Source%20ZIP-111827?style=for-the-badge&logo=github&logoColor=white" alt="Download source ZIP"></a>
-  <a href="https://github.com/itzmoksh01/roll-camera-action/releases/latest/download/roll-camera-action-skill-v3.0.0.zip"><img src="https://img.shields.io/badge/INSTALL-Skill%20Bundle-6d5dfc?style=for-the-badge&logo=github" alt="Download skill bundle"></a>
+  <a href="https://github.com/itzmoksh01/roll-camera-action/releases"><img src="https://img.shields.io/badge/VIEW-SKILL%20RELEASES-6d5dfc?style=for-the-badge&logo=github" alt="Browse skill bundle releases"></a>
   <a href="https://github.com/itzmoksh01/roll-camera-action"><img src="https://img.shields.io/badge/EXPLORE-GitHub-202a38?style=for-the-badge&logo=github" alt="GitHub repository"></a>
   <a href="https://github.com/itzmoksh01/roll-camera-action/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-0f766e?style=for-the-badge" alt="MIT License"></a>
   <a href="https://github.com/itzmoksh01/roll-camera-action/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/itzmoksh01/roll-camera-action/validate.yml?branch=main&style=for-the-badge&label=checks" alt="Validation workflow"></a>
@@ -36,7 +36,7 @@ Turn a creative brief into a clear production plan, model-aware prompts, continu
   <a href="#-contributing">Contribute</a>
 </p>
 
-<sub>Open-source Agent Skill · v3.0.0 · No API key required by the skill itself</sub>
+<sub>Open-source Agent Skill · v3.0.2 · No API key required by the skill itself</sub>
 
 </div>
 
@@ -346,19 +346,26 @@ roll-camera-action/
 │   ├── cases.json           # 10 behavioural evaluation cases
 │   └── evaluation-guide.md
 ├── scripts/
-│   ├── inspect_media.py     # Read-only media metadata preflight
+│   ├── inspect_media.py     # Bounded-read media metadata preflight
 │   ├── package_skill.py     # Build a portable skill ZIP
-│   ├── validate_skill.py    # Structural checks
+│   ├── publish_to_github.ps1 # Safe existing-repository publisher
+│   ├── publish_to_github.sh # Bash publisher
+│   ├── validate_skill.py    # Structure, links and asset checks
 │   └── validate_evals.py    # Evaluation-suite checks
 ├── tests/
 │   └── test_media_preflight.py
 ├── assets/
-│   └── hero-banner.jpg      # Cinematic README hero artwork
+│   ├── hero-banner.jpg      # Cinematic README hero artwork
+│   ├── directors-console.svg # Interactive README mission-console artwork
+│   └── banner.svg           # Alternate project banner
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   └── workflows/
 └── docs/
-    └── INSTALLATION.md
+    ├── INSTALLATION.md
+    ├── PUBLISHING.md
+    ├── REPOSITORY_METADATA.md
+    └── REPOSITORY_QA.md
 ```
 
 ## ✦ Documentation
@@ -373,11 +380,12 @@ roll-camera-action/
 | [`docs/INSTALLATION.md`](docs/INSTALLATION.md) | Agent setup, manual setup and troubleshooting |
 | [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | Publish the public repo and create the first release |
 | [`docs/REPOSITORY_QA.md`](docs/REPOSITORY_QA.md) | Packaging checks and validation limitations |
+| [`docs/REPOSITORY_METADATA.md`](docs/REPOSITORY_METADATA.md) | Canonical repository identity and release metadata |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
 ### Media preflight utility
 
-The optional media inspector reads image headers and, when `ffprobe` is installed, video/audio stream metadata. It does not modify the source file.
+The optional media inspector reads PNG, GIF, BMP and JPEG image headers with bounded reads. When `ffprobe` is installed, it can inspect supported video/audio containers and stream metadata. It does not modify the source file; unsupported image formats may require conversion or a separate metadata tool.
 
 ```bash
 python scripts/inspect_media.py path/to/reference.png
@@ -396,18 +404,27 @@ The limits in that example are illustrative; use the values documented by your s
 
 The public repository is **[github.com/itzmoksh01/roll-camera-action](https://github.com/itzmoksh01/roll-camera-action)**. The included publisher targets this existing repository; it does not create a second repository.
 
-1. Install [Git for Windows](https://git-scm.com/downloads) (GitHub CLI is not required for pushing).
-2. Extract the project ZIP and open PowerShell in the `roll-camera-action` folder—the folder containing `SKILL.md`, `README.md`, and `scripts/`.
-3. Run:
+1. Install [Git for Windows](https://git-scm.com/downloads). For predictable account selection, also install [GitHub CLI](https://cli.github.com/).
+2. Authenticate as the repository owner before publishing:
+
+   ```powershell
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth status --hostname github.com
+   gh auth setup-git --hostname github.com
+   ```
+
+   Confirm the active account is `itzmoksh01`. Also check that `git config user.email` is an email verified on that same GitHub account; push authentication and commit attribution are separate. See [GitHub's commit email guidance](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
+3. Extract the project ZIP and open PowerShell in the `roll-camera-action` folder—the folder containing `SKILL.md`, `README.md`, and `scripts/`.
+4. Run:
 
    ```powershell
    Set-ExecutionPolicy -Scope Process Bypass
    .\scripts\publish_to_github.ps1
    ```
 
-The script initializes Git if needed, configures the branch as `main`, adds the exact existing GitHub URL as `origin`, commits the source, fetches and merges the remote starter history if necessary, then pushes. It does not create a repository, replace an unexpected remote, or force-push. The first HTTPS push may open a browser sign-in through Git Credential Manager.
+The script targets the existing public repository, verifies the remote URL and (when GitHub CLI is installed) checks that the authenticated account is `itzmoksh01`. It stages and commits changes, fetches `main`, merges without opening an editor, and pushes without force. It never creates a duplicate repository or replaces an unexpected remote.
 
-If the remote has a starter README or license, inspect the fetched history and merge deliberately; never use `git push --force` to bypass a rejected push. See [docs/PUBLISHING.md](docs/PUBLISHING.md) for the exact manual commands and safe recovery steps.
+For later README or skill updates in an already-published local checkout, the simplest flow is `git add -A`, `git commit -m "describe the update"`, and `git push origin main`. See [docs/PUBLISHING.md](docs/PUBLISHING.md) for authentication, first-push, update, and recovery steps.
 
 Public means the committed source, documentation, and history are visible to everyone. Review the files and license before publishing.
 
@@ -473,6 +490,6 @@ Released under the [MIT License](LICENSE). Review third-party model and platform
 
 If this skill helps your workflow, consider giving the project a ⭐ and sharing improvements.
 
-<sub>Maintained by <a href="https://github.com/itzmoksh01">itzmoksh01</a> · Roll Camera Action v3.0.0</sub>
+<sub>Maintained by <a href="https://github.com/itzmoksh01">itzmoksh01</a> · Roll Camera Action v3.0.2</sub>
 
 </div>

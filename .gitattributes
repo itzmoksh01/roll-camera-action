@@ -5,3 +5,16 @@
 *.yaml text eol=lf
 *.json text eol=lf
 *.svg text eol=lf
+
+# Media must never receive text line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.bmp binary
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.wav binary
+*.mp3 binary
