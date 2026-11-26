@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a focused improvement to the visual-production skill.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What real production problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Example, model documentation, or reproducible evidence
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Trade-offs and compatibility considerations

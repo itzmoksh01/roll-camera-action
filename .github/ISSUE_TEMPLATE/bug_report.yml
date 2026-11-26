@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible issue in the skill, documentation, or helper scripts.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      placeholder: "3.0.0"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent / environment
+  - type: input
+    id: models
+    attributes:
+      label: Image/video model and platform
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed private media, credentials, and personal data.
+          required: true

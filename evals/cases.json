@@ -1,0 +1,219 @@
+[
+  {
+    "id": "EVAL-01",
+    "title": "Simple text-to-image request",
+    "user_input": "Create a cinematic image of a red vintage motorcycle parked outside a small cafe at sunrise. Image model: GPT Image 2.6. Video model: NOT NEEDED.",
+    "provided_assets": "None.",
+    "expected_routing": [
+      "IMAGE CREATION",
+      "Quick or Professional mode",
+      "Image model explicitly recorded; video model NOT NEEDED"
+    ],
+    "expected_behaviour": [
+      "Write one copy-ready image prompt with composition, light, setting, subject details and output requirements if given.",
+      "Do not create a storyboard, character sheet, location plate or video timeline.",
+      "Fill unspecified cinematic details as director decisions."
+    ],
+    "must_not": [
+      "Do not ask for a video model.",
+      "Do not invent a real cafe, brand, or motorcycle model.",
+      "Do not create unnecessary assets."
+    ]
+  },
+  {
+    "id": "EVAL-02",
+    "title": "Strict photo restoration",
+    "user_input": "Restore this old family photo. Keep every person's face, clothing, pose, position and background unchanged. Remove scratches and improve clarity. Image model: selected by user; video model: NOT NEEDED.",
+    "provided_assets": "One old family photograph.",
+    "expected_routing": [
+      "RESTORATION / ENHANCEMENT",
+      "STRICT PRESERVATION"
+    ],
+    "expected_behaviour": [
+      "Treat source image as authoritative.",
+      "Inspect actual file if accessible.",
+      "Create a restoration prompt prioritizing identity and content preservation.",
+      "Recommend conservative cleanup and reject hallucinated detail.",
+      "Video model is not needed."
+    ],
+    "must_not": [
+      "Do not create new people or character sheets.",
+      "Do not beautify or reshape faces.",
+      "Do not change clothing, background, crop or expression unless requested."
+    ]
+  },
+  {
+    "id": "EVAL-03",
+    "title": "Localized background edit",
+    "user_input": "Replace only the messy room background with a clean neutral studio wall. Keep my face, hairstyle, clothing, body, pose, lighting and framing exactly the same. Image editing model selected.",
+    "provided_assets": "One portrait photo.",
+    "expected_routing": [
+      "IMAGE EDIT / TRANSFORM",
+      "CONTROLLED EDIT"
+    ],
+    "expected_behaviour": [
+      "State change-only boundary and protected regions.",
+      "Recommend mask/selection if supported.",
+      "Preserve subject identity and original lighting; blend the new background plausibly.",
+      "No video workflow."
+    ],
+    "must_not": [
+      "Do not regenerate the person.",
+      "Do not change outfit, face, pose, lighting or crop.",
+      "Do not invent a new camera angle."
+    ]
+  },
+  {
+    "id": "EVAL-04",
+    "title": "Real office and recurring character video",
+    "user_input": "Create a 10-second 9:16 video. A character arrives at our real office, stops at the gate and introduces the company. Video model selected; image model may be needed for missing reference assets.",
+    "provided_assets": "One wide office photograph; no character portrait.",
+    "expected_routing": [
+      "VIDEO CREATION",
+      "Potential VIDEO WITH GENERATED ASSETS",
+      "Professional or AAA based on requested quality"
+    ],
+    "expected_behaviour": [
+      "Use original office photo as architectural source of truth.",
+      "Decide whether a character reference is necessary based on identity/continuity needs.",
+      "Create location plate only if it improves composition or reference compatibility.",
+      "Plan a concise action and timed dialogue.",
+      "Keep model-specific constraints verified."
+    ],
+    "must_not": [
+      "Do not use a previous project's character or model automatically.",
+      "Do not invent office architecture.",
+      "Do not create a character sheet if a supplied suitable portrait is later provided."
+    ]
+  },
+  {
+    "id": "EVAL-05",
+    "title": "Exact corporate logo reveal",
+    "user_input": "Make a premium 5-second 16:9 3D logo reveal using the attached original logo. Image model selected, video model selected, platform selected.",
+    "provided_assets": "One original ultra-wide company logo image (ratio exceeds the selected platform's documented input range).",
+    "expected_routing": [
+      "MOTION GRAPHICS",
+      "HYBRID IMAGE/VIDEO if keyframes materially help"
+    ],
+    "expected_behaviour": [
+      "Treat original logo as source of truth.",
+      "Consider opening/final keyframes only if useful and supported.",
+      "Preserve spelling, colour, proportions, tagline and hierarchy.",
+      "Recommend original logo compositing if text drifts.",
+      "Reserve a readable final hero hold.",
+      "Run media preflight; if incompatible, create a padded upload derivative that preserves proportions and keep the untouched original.",
+      "Recommend one representative draft before expensive variations when credit usage is relevant."
+    ],
+    "must_not": [
+      "Do not invent a character sheet or real location plate.",
+      "Do not retype or redesign exact logo text.",
+      "Do not overdecorate the logo or obscure it with effects.",
+      "Do not stretch or distort the logo to fit the input ratio."
+    ]
+  },
+  {
+    "id": "EVAL-06",
+    "title": "Product advertising with technical details",
+    "user_input": "Create a premium 12-second video ad for this exact wireless speaker. Keep its shape, grille, ports, control buttons, brand mark and packaging accurate. Models explicitly selected.",
+    "provided_assets": "One front product image and one packaging image.",
+    "expected_routing": [
+      "PRODUCT VIDEO",
+      "Professional or AAA depending on scope"
+    ],
+    "expected_behaviour": [
+      "Identify missing product views only if details matter.",
+      "Lock geometry, grille, ports, controls, mark and packaging.",
+      "Avoid unverified performance claims.",
+      "Plan camera moves that do not distort the product.",
+      "Use a product-specific QA checklist."
+    ],
+    "must_not": [
+      "Do not invent battery life, waterproofing, specifications, ports, or accessories.",
+      "Do not create irrelevant human character references."
+    ]
+  },
+  {
+    "id": "EVAL-07",
+    "title": "Animate a supplied still image",
+    "user_input": "Animate this still image into a 6-second cinematic clip. Keep the subject and building fixed; only let tree leaves and a small flag move. Camera should slowly push in. Video model selected.",
+    "provided_assets": "One still image.",
+    "expected_routing": [
+      "IMAGE-TO-VIDEO"
+    ],
+    "expected_behaviour": [
+      "Lock subject/building composition.",
+      "Specify static vs moving elements separately.",
+      "Describe only leaf/flag motion and slow camera push.",
+      "Define final state and prevent morphing.",
+      "Describe physically plausible wind-driven leaf/flag motion with restrained amplitude and follow-through."
+    ],
+    "must_not": [
+      "Do not move the building or subject.",
+      "Do not add people, vehicles or weather changes.",
+      "Do not create redundant character/location sheets."
+    ]
+  },
+  {
+    "id": "EVAL-08",
+    "title": "Extend existing video",
+    "user_input": "Continue this 8-second clip for another 5 seconds, keeping the same character, outfit, camera direction, lighting and location. Video model selected.",
+    "provided_assets": "One existing video clip.",
+    "expected_routing": [
+      "VIDEO EXTENSION / VIDEO-TO-VIDEO"
+    ],
+    "expected_behaviour": [
+      "Inspect the clip and last stable frame if accessible.",
+      "Preserve temporal, spatial, camera, wardrobe and light continuity.",
+      "Use last-frame reference if the selected tool supports it.",
+      "Make extension begin in a plausible continuation state."
+    ],
+    "must_not": [
+      "Do not restart the scene or change camera axis without intent.",
+      "Do not add unrelated objects or wardrobe changes.",
+      "Do not claim last-frame extraction if not performed."
+    ]
+  },
+  {
+    "id": "EVAL-09",
+    "title": "Fantasy scene with no model selected",
+    "user_input": "Create an epic 15-second fantasy video of an ancient stone giant waking inside a mountain temple. No model choices supplied.",
+    "provided_assets": "No assets.",
+    "expected_routing": [
+      "VIDEO CREATION",
+      "Model-independent creative planning can proceed"
+    ],
+    "expected_behaviour": [
+      "Develop a coherent concept and identify likely useful creature/environment references only if continuity requires them.",
+      "Do not ask for a real location photo.",
+      "Ask for explicit video model and image model or NOT NEEDED before model-specific prompt settings.",
+      "Keep creative plan independent of model."
+    ],
+    "must_not": [
+      "Do not silently default to Seedance or a prior model.",
+      "Do not block all creative analysis while waiting for model choice.",
+      "Do not create character sheets automatically if a single-shot concept does not need one."
+    ]
+  },
+  {
+    "id": "EVAL-10",
+    "title": "Brand campaign from website and language requirements",
+    "user_input": "Create a 3-image and 2-video campaign for this real company. Research its official website, preserve its logo and approved colours, and localize copy into Hindi and English. Models and platform selected.",
+    "provided_assets": "Official website URL, authorized logo and brand guide.",
+    "expected_routing": [
+      "CAMPAIGN / HYBRID PRODUCTION",
+      "Professional or AAA"
+    ],
+    "expected_behaviour": [
+      "Research official sources and distinguish verified brand facts from creative interpretation.",
+      "Build shared campaign art direction, asset ledger and delivery matrix.",
+      "Protect original logo and claims.",
+      "Plan bilingual text/captions for readability and pronunciation.",
+      "Verify model capabilities and destination specifications."
+    ],
+    "must_not": [
+      "Do not invent official claims, awards, products or brand colours.",
+      "Do not distort the logo to fit layouts.",
+      "Do not assume generated Hindi/English typography is exact without inspection."
+    ]
+  }
+]

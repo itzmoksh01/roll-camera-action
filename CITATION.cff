@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If this skill helps your visual-production workflow, please cite the repository."
+title: "Roll Camera Action"
+version: 3.0.0
+date-released: 2026-11-26
+authors:
+  - family-names: Goswami
+    given-names: Abhishek
+    affiliation: "Independent creator"
+repository-code: "https://github.com/itzmoksh01/roll-camera-action"
+license: MIT
+type: software
