@@ -1,4 +1,13 @@
 # Changelog
+## [3.0.1] - 2026-11-26
+
+### Added
+- Interactive Director's Console in the README with expandable mission panels for image, film, brand, and continuity/QA workflows.
+- A dedicated SVG control-room graphic and embedded adaptive workflow diagram.
+
+### Changed
+- Improved README onboarding with copy-ready starter briefs and mission-specific quality gates.
+
 
 All notable changes to the project are documented here.
 

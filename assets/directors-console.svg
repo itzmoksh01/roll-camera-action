@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+<title id="title">Roll Camera Action Director's Console</title><desc id="desc">A cinematic production control interface showing four creative pathways: image, film, product and campaign, flowing through direct, produce, refine.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071326"/><stop offset=".55" stop-color="#101d37"/><stop offset="1" stop-color="#21152a"/></linearGradient>
+ <linearGradient id="cyan" x1="0" x2="1"><stop stop-color="#53e7f2"/><stop offset="1" stop-color="#8b9dff"/></linearGradient>
+ <linearGradient id="amber" x1="0" x2="1"><stop stop-color="#ffbd72"/><stop offset="1" stop-color="#ff7c83"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#7cb7df" stroke-opacity=".09" stroke-width="1"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="300" rx="22" fill="url(#bg)"/><rect width="1200" height="300" rx="22" fill="url(#grid)"/>
+<rect x="18" y="18" width="1164" height="264" rx="17" fill="none" stroke="#5bdce9" stroke-opacity=".35"/>
+<text x="55" y="63" fill="#5ee8f0" font-family="Arial,sans-serif" font-size="13" letter-spacing="5" font-weight="700">ROLL CAMERA ACTION / LIVE DIRECTOR'S CONSOLE</text>
+<text x="55" y="112" fill="#f2f6ff" font-family="Arial,sans-serif" font-size="34" font-weight="800">CHOOSE THE CREATIVE MISSION</text>
+<text x="56" y="143" fill="#a8bdd8" font-family="Arial,sans-serif" font-size="15">One adaptive director. Four production routes. A quality gate on every finish.</text>
+<g transform="translate(55 177)">
+ <g><rect width="235" height="65" rx="10" fill="#102c42" stroke="#4de2ec" stroke-opacity=".8"/><circle cx="31" cy="32" r="15" fill="none" stroke="#5ce9f0" stroke-width="2"/><path d="M24 32h14M31 25v14" stroke="#5ce9f0" stroke-width="2"/><text x="58" y="29" fill="#f3f7ff" font-family="Arial,sans-serif" font-size="16" font-weight="700">IMAGE LAB</text><text x="58" y="48" fill="#9bb7ce" font-family="Arial,sans-serif" font-size="11">Create / edit / restore</text></g>
+ <g transform="translate(250)"><rect width="235" height="65" rx="10" fill="#18233e" stroke="#9c91ff" stroke-opacity=".9"/><circle cx="31" cy="32" r="15" fill="none" stroke="#a99bff" stroke-width="2"/><path d="M27 23l14 9-14 9z" fill="#a99bff"/><text x="58" y="29" fill="#f3f7ff" font-family="Arial,sans-serif" font-size="16" font-weight="700">FILM STAGE</text><text x="58" y="48" fill="#aab3d1" font-family="Arial,sans-serif" font-size="11">Text / image / video motion</text></g>
+ <g transform="translate(500)"><rect width="235" height="65" rx="10" fill="#30243a" stroke="#ffbd72" stroke-opacity=".9"/><path d="M19 23h25v18H19zM19 28h25M25 23l-3 5m12-5-3 5m12-5-3 5" fill="none" stroke="#ffc27a" stroke-width="2"/><text x="58" y="29" fill="#fff5ec" font-family="Arial,sans-serif" font-size="16" font-weight="700">BRAND STUDIO</text><text x="58" y="48" fill="#d4b8a8" font-family="Arial,sans-serif" font-size="11">Product / logo / campaign</text></g>
+ <g transform="translate(750)"><rect width="235" height="65" rx="10" fill="#142f35" stroke="#71e0b4" stroke-opacity=".9"/><path d="M18 24h27v17H18zM23 19h27v17" fill="none" stroke="#71e0b4" stroke-width="2"/><text x="58" y="29" fill="#f1fff8" font-family="Arial,sans-serif" font-size="16" font-weight="700">QA CONTROL</text><text x="58" y="48" fill="#a9d3c3" font-family="Arial,sans-serif" font-size="11">Continuity / inspect / refine</text></g>
+</g>
+<g transform="translate(1080 55)" filter="url(#glow)"><circle r="34" fill="#0d2439" stroke="url(#cyan)" stroke-width="2"/><circle r="24" fill="none" stroke="#8c8dff" stroke-dasharray="4 5"/><path d="M-8 -13L15 0-8 13z" fill="url(#amber)"/></g>
+</svg>

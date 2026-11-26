@@ -52,6 +52,153 @@ It does **not** force every project into the same workflow. A one-image edit sta
 
 > **Think like a director. Plan like a production team. Prompt for the selected model. Inspect like a quality supervisor.**
 
+## 🎛️ Interactive Director's Console
+
+**Pick a creative mission below.** Expand a panel to see how Roll Camera Action routes that kind of work, what it protects, and a starter brief you can give your AI agent. These native GitHub panels work directly inside the README—no external app or JavaScript required.
+
+<p align="center">
+  <img src="assets/directors-console.svg" alt="Roll Camera Action Director's Console: image lab, film stage, brand studio and QA control" width="100%">
+</p>
+
+<details>
+<summary>🖼️ <strong>MISSION 01 — IMAGE LAB</strong> · Create, edit or restore a still image</summary>
+
+**Director route**
+
+`Understand the image goal → lock what must not change → plan composition and light → write the selected model's prompt → inspect the result`
+
+- **Create:** subject, framing, lens feel, lighting, materials, environment and style.
+- **Edit:** define exact change boundaries and protected regions; preserve everything outside the edit.
+- **Restore:** prioritize identity and source-photo fidelity over aggressive enhancement.
+
+**Starter brief**
+
+```text
+MISSION: IMAGE
+TASK: [create / edit / restore]
+REFERENCE: [attach image or describe the idea]
+LOCKED DETAILS: [identity, face, pose, text, logo, background, etc.]
+IMAGE MODEL: [exact model / RECOMMEND ONE / NOT NEEDED]
+PLATFORM: [tool or interface]
+OUTPUT: [aspect ratio, dimensions, intended use]
+```
+
+**Quality gate:** identity and protected details remain faithful; no unwanted additions, distortions or invented text.
+
+</details>
+
+<details>
+<summary>🎬 <strong>MISSION 02 — FILM STAGE</strong> · Build a cinematic video or motion sequence</summary>
+
+**Director route**
+
+`Define the story beat → select video model and platform → design only needed references → map shots and timing → specify camera + physical action → generate → continuity QA`
+
+- Separate **camera movement** from **subject movement**.
+- Describe physical actions from their starting state through their completed end state.
+- Keep shot durations, transitions and total runtime mathematically consistent.
+- Track character, wardrobe, props, geography, screen direction and lighting across shots.
+
+**Starter brief**
+
+```text
+MISSION: VIDEO
+CONCEPT: [one-sentence idea]
+FORMAT: [text-to-video / image-to-video / video-to-video / extension]
+VIDEO MODEL: [exact model / RECOMMEND ONE / NOT NEEDED]
+IMAGE MODEL: [exact model / RECOMMEND ONE / NOT NEEDED]
+PLATFORM: [tool or interface]
+DURATION + ASPECT: [e.g. 20 seconds, 16:9]
+REFERENCES + CONTINUITY LOCKS: [attach/list]
+AUDIO: [dialogue / ambience / music / none]
+```
+
+**Quality gate:** motion is physically coherent, timing works, references remain consistent, and critical frames meet the brief.
+
+</details>
+
+<details>
+<summary>💎 <strong>MISSION 03 — BRAND STUDIO</strong> · Product commercial, logo reveal or campaign</summary>
+
+**Director route**
+
+`Identify brand truth → lock product/logo geometry and copy → define art direction → plan hero assets and shots → generate → composite exact brand elements → delivery QA`
+
+- Protect product shape, packaging, labels, proportions and material identity.
+- Preserve supplied logo artwork; do not ask a generative model to redraw critical brand marks or exact copy.
+- Build a shared visual direction across campaign assets and aspect ratios.
+
+**Starter brief**
+
+```text
+MISSION: BRAND / PRODUCT
+BRAND + PRODUCT: [name and source]
+GOAL + AUDIENCE: [campaign objective]
+LOCKED BRAND ELEMENTS: [logo, label, colours, product geometry, wording]
+IMAGE MODEL: [exact model / RECOMMEND ONE / NOT NEEDED]
+VIDEO MODEL: [exact model / RECOMMEND ONE / NOT NEEDED]
+PLATFORM: [tool or interface]
+DELIVERABLES: [reel, hero image, ad variants, logo reveal, etc.]
+```
+
+**Quality gate:** product and logo fidelity, readable approved copy, consistent art direction, and correct final formats.
+
+</details>
+
+<details>
+<summary>🧭 <strong>MISSION 04 — CONTINUITY & QA CONTROL</strong> · Diagnose, extend or refine existing media</summary>
+
+**Director route**
+
+`Inspect source media → identify the exact defect or continuation point → establish reference hierarchy → preserve what works → revise the highest-impact failure → re-check acceptance criteria`
+
+- Treat the supplied source as the authority for details it already establishes.
+- Track reference IDs, character/prop states, camera axis, geography and lighting.
+- Label requirements as **locked**, **given**, **director decisions** or **open blockers**.
+- Never claim a requirement passed if it was not actually inspected.
+
+**Starter brief**
+
+```text
+MISSION: CONTINUITY / QA
+SOURCE: [attach image/video or provide project context]
+TASK: [extend / repair / compare / quality review]
+MUST PRESERVE: [list]
+KNOWN DEFECTS: [list or ask for diagnosis]
+TARGET MODEL + PLATFORM: [exact selection or recommendation]
+ACCEPTANCE CRITERIA: [what a successful result must satisfy]
+```
+
+**Quality gate:** critical identity, product, logo, preservation, runtime and format failures cannot be hidden by an average score.
+
+</details>
+
+<details>
+<summary>⚙️ <strong>HOW THE DIRECTOR THINKS</strong> · See the adaptive production loop</summary>
+
+```mermaid
+flowchart LR
+    A[Your idea or media] --> B{What is the task?}
+    B -->|Still image| C[Image workflow]
+    B -->|Moving image| D[Film workflow]
+    B -->|Brand / product| E[Brand workflow]
+    B -->|Existing media| F[Continuity + QA]
+    C --> G[Model-aware direction]
+    D --> G
+    E --> G
+    F --> G
+    G --> H[Generate / edit]
+    H --> I[Inspect against acceptance criteria]
+    I -->|Pass| J[Finish + deliver]
+    I -->|Revise| G
+```
+
+The skill adapts the depth to the job: a simple edit stays lean; a multi-shot campaign can use the full production system. It does not require every asset or stage for every task.
+
+</details>
+
+---
+
 ## ✦ Quick install
 
 ### Recommended — install to your supported AI agents
